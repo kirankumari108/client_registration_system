@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Client Report{% endblock %}
+{% block content %}
+<h4 class="mb-3"><i class="bi bi-file-earmark-bar-graph"></i> Client Report</h4>
+
+<form class="card p-3 mb-3" method="get">
+  <div class="row g-3 align-items-end">
+    <div class="col-md-3"><label class="form-label">Start date</label>
+      <input type="date" name="start" value="{{ start }}" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">End date</label>
+      <input type="date" name="end" value="{{ end }}" class="form-control"></div>
+    <div class="col-md-3"><label class="form-label">Status</label>
+      <select name="status" class="form-select">
+        <option value="">All</option>
+        {% for v,l in status_choices %}
+          <option value="{{ v }}" {% if status == v %}selected{% endif %}>{{ l }}</option>
+        {% endfor %}
+      </select></div>
+    <div class="col-md-3 d-flex gap-2">
+      <button class="btn btn-primary"><i class="bi bi-funnel"></i> Filter</button>
+      <a href="{% url 'client_report' %}" class="btn btn-outline-secondary">Reset</a>
+    </div>
+  </div>
+</form>
+
+<div class="d-flex gap-2 mb-3">
+  <a class="btn btn-success" href="{% url 'export_csv' %}?start={{ start }}&end={{ end }}&status={{ status }}">
+    <i class="bi bi-filetype-csv"></i> Export CSV</a>
+  <a class="btn btn-danger" href="{% url 'export_pdf' %}?start={{ start }}&end={{ end }}&status={{ status }}">
+    <i class="bi bi-filetype-pdf"></i> Export PDF</a>
+</div>
+
+<div class="card p-3">
+  <div class="table-responsive">
+  <table class="table table-striped align-middle mb-0">
+    <thead><tr>
+      <th>Client ID</th><th>Name</th><th>Email</th><th>Phone</th>
+      <th>Company</th><th>Status</th><th>Created</th>
+    </tr></thead>
+    <tbody>
+      {% for c in results %}
+      <tr>
+        <td>{{ c.client_id }}</td><td>{{ c.full_name }}</td><td>{{ c.email }}</td>
+        <td>{{ c.phone }}</td><td>{{ c.company|default:"—" }}</td>
+        <td>{{ c.get_status_display }}</td>
+        <td>{{ c.created_at|date:"Y-m-d" }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="text-center text-muted py-4">No records.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}
