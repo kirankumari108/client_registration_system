@@ -1,4 +1,4 @@
-# Client Registration (Django + SQLite)
+# Client Registration system(Django + SQLite)
 
 A modern, responsive client registration system with Dashboard, Register Client, Client Directory, Search, and Reports (CSV + PDF). Includes light/dark theme toggle and Django admin.
 
